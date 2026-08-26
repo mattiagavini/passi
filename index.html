@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Passi — frazioni algebriche</title>
+<meta name="description" content="Testo interattivo per le frazioni algebriche, progettato per la discalculia. Prototipo.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Passi">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#2f54d1">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#31437f">
+<link rel="stylesheet" href="css/app.css?v=16">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'global', scale: 1.05 },
+  options: { enableMenu: false },
+  startup: { typeset: false }
+};
+</script>
+<script defer src="vendor/mathjax/tex-svg.js"></script>
+<script defer src="js/app.js?v=16"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="iconbtn" id="btn-back" aria-label="Indietro" hidden>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <span class="wordmark" aria-hidden="true"><i></i><i></i><i></i></span>
+  <h1 class="topbar__title" id="screen-title" tabindex="-1">Passi</h1>
+  <button class="iconbtn iconbtn--text" id="btn-prefs" aria-label="Impostazioni di lettura">aA</button>
+  <p class="topbar__sub">Frazioni algebriche · un passo alla volta</p>
+</header>
+
+<main id="main">
+
+  <!-- ═══ HOME ═══ -->
+  <section class="screen" data-screen="home" hidden>
+    <nav class="mode-cards" aria-label="Scegli la modalità">
+      <a class="mode-card mode-card--classe" href="#/classe">
+        <span class="mode-card__row">
+          <span class="mode-card__tile" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 6h2M4 12h2M4 18h2M10 6h10M10 12h10M10 18h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <span class="mode-card__txt">
+            <span class="mode-card__k">In classe</span>
+            <span class="mode-card__d">Schede lampo mentre segui la spiegazione</span>
+          </span>
+        </span>
+      </a>
+      <a class="mode-card mode-card--casa" href="#/casa">
+        <span class="mode-card__row">
+          <span class="mode-card__tile" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 01-1 1h-4.5v-6h-5v6H5a1 1 0 01-1-1v-9.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="mode-card__txt">
+            <span class="mode-card__k">A casa</span>
+            <span class="mode-card__d">Video, esempi guidati, esercizi con calma</span>
+          </span>
+        </span>
+        <span class="mode-card__chips">
+          <span class="chip"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5l11 6.5-11 6.5v-13z"/></svg>Video</span>
+          <span class="chip">Esempio guidato</span>
+          <span class="badge badge--chip" id="badge-dubbi-home" hidden></span>
+        </span>
+      </a>
+    </nav>
+
+    <p class="footnote">Prototipo · nodo pilota: semplificazione<br>senza rete · senza account · niente voti, niente timer</p>
+  </section>
+
+  <!-- ═══ CLASSE ═══ -->
+  <section class="screen" data-screen="classe" hidden>
+    <nav class="tiles" aria-label="Schede lampo">
+      <a class="tile" href="#/classe/procedura">
+        <svg class="tile__ico" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h2M4 12h2M4 18h2M10 6h10M10 12h10M10 18h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="tile__t">Procedura</span>
+        <small>i 6 passi, sempre a vista</small>
+      </a>
+      <a class="tile" href="#/classe/formulario">
+        <svg class="tile__ico" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M8 8h8M8 12.5h8M8 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="tile__t">Formulario</span>
+        <small>le forme da riconoscere</small>
+      </a>
+      <a class="tile" href="#/classe/traduttore">
+        <svg class="tile__ico" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h9M8.5 5V3.5M6 8.5c1 2.6 3.2 4.8 6 5.9M11 5c-.7 3.6-3.4 6.8-7 8.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5 20.5l3.5-8 3.5 8M15 17.5h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="tile__t">Traduttore</span>
+        <small>cosa intende il prof</small>
+      </a>
+      <a class="tile" href="#/classe/tavole">
+        <svg class="tile__ico" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3.5 9.2h17M3.5 14.9h17M9.2 3.5v17M14.9 3.5v17" stroke="currentColor" stroke-width="2"/></svg>
+        <span class="tile__t">Tavole</span>
+        <small>quadrati e fattori</small>
+      </a>
+    </nav>
+    <p class="hint">In due tocchi arrivi a ogni scheda. Se qualcosa non torna, tocca <strong>«Non l'ho capito»</strong> qui sotto: lo ritrovi stasera.</p>
+  </section>
+
+  <!-- ═══ CLASSE / PROCEDURA ═══ -->
+  <section class="screen" data-screen="classe/procedura" hidden>
+    <p class="kicker" id="procedura-titolo">Semplificare una frazione algebrica</p>
+    <div id="procedura-list"></div>
+  </section>
+
+  <!-- ═══ CLASSE / FORMULARIO ═══ -->
+  <section class="screen" data-screen="classe/formulario" hidden>
+    <p class="kicker">Albero di scomposizione</p>
+    <div id="formulario-list"></div>
+  </section>
+
+  <!-- ═══ CLASSE / TRADUTTORE ═══ -->
+  <section class="screen" data-screen="classe/traduttore" hidden>
+    <p class="kicker">Il prof dice… → cosa fare</p>
+    <div id="traduttore-list"></div>
+  </section>
+
+  <!-- ═══ CLASSE / TAVOLE ═══ -->
+  <section class="screen" data-screen="classe/tavole" hidden>
+    <h2 class="tv-h">Quadrati</h2>
+    <div class="tv-grid" id="tavola-quadrati"></div>
+    <h2 class="tv-h">Cubi</h2>
+    <div class="tv-grid" id="tavola-cubi"></div>
+    <h2 class="tv-h">In quali fattori si spezza?</h2>
+    <div id="tavola-scomposizioni"></div>
+  </section>
+
+  <!-- ═══ CASA ═══ -->
+  <section class="screen" data-screen="casa" hidden>
+    <p class="kicker">Nodo 3 · Semplificazione</p>
+    <div id="casa-hook" hidden></div>
+    <nav class="rows" aria-label="Percorso di stasera">
+      <a class="row" href="#/casa/esempio">
+        <span class="row__t">Esempio guidato</span>
+        <small>la semplificazione, un passo alla volta</small>
+      </a>
+      <a class="row" href="#/casa/esercizi">
+        <span class="row__t">Esercizi con aiuto</span>
+        <small>provaci tu — se sbagli, ti spiego perché</small>
+      </a>
+      <a class="row" href="#/casa/dubbi">
+        <span class="row__t">I tuoi dubbi</span>
+        <small id="dubbi-sub">segnati in classe</small>
+        <span class="badge" id="badge-dubbi" hidden></span>
+      </a>
+    </nav>
+  </section>
+
+  <!-- ═══ CASA / ESEMPIO GUIDATO ═══ -->
+  <section class="screen" data-screen="casa/esempio" hidden>
+    <p class="kicker" id="ge-kicker">Nodo 3 · Esempio guidato</p>
+    <!-- prima volta sull'argomento → prima la cornice: il video sta in testa -->
+    <div class="ge-video video-slot" id="ge-video">
+      <div class="video-slot__frame" aria-hidden="true">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"/><path d="M10 8.5l6 3.5-6 3.5v-7z" fill="currentColor"/></svg>
+      </div>
+      <p id="ge-video-desc"></p>
+    </div>
+    <p class="ge-start"><span class="mate mate--display" id="ge-start"></span></p>
+    <div class="ge-stage" id="ge-stage" aria-live="polite"></div>
+    <div class="ge-controls">
+      <button class="btn-ghost" id="ge-prev">‹ Indietro</button>
+      <div class="ge-dots" id="ge-dots" aria-hidden="true"></div>
+      <button class="btn-primary ge-next" id="ge-next">Avanti ›</button>
+    </div>
+  </section>
+
+  <!-- ═══ CASA / ESERCIZI ═══ -->
+  <section class="screen" data-screen="casa/esercizi" hidden>
+    <div class="ex-head">
+      <span class="kicker" id="ex-count"></span>
+      <span class="ex-target" id="ex-target" hidden></span>
+    </div>
+    <p class="ex-consegna" id="ex-consegna"></p>
+    <p class="ex-mostra"><span class="mate mate--display" id="ex-mostra"></span></p>
+    <p class="ex-domanda" id="ex-domanda"></p>
+    <div class="ex-opzioni" id="ex-opzioni"></div>
+    <div class="ex-aiuto" id="ex-aiuto">
+      <button class="btn-ghost" id="ex-aiuto-btn">Aiuto ›</button>
+      <div class="ex-aiuto-list" id="ex-aiuto-list"></div>
+    </div>
+    <div class="ex-diagnosi" id="ex-diagnosi" hidden></div>
+    <div class="ex-soluzione" id="ex-soluzione" hidden></div>
+    <div class="ex-nav" id="ex-nav" hidden>
+      <button class="btn-primary" id="ex-next">Prossimo esercizio ›</button>
+    </div>
+  </section>
+
+  <!-- ═══ CASA / MICRO-LEZIONE DEL PASSO ═══ -->
+  <section class="screen" data-screen="casa/passo" hidden>
+    <p class="kicker" id="mp-kicker"></p>
+    <div class="mp-head">
+      <span class="mp-n" id="mp-n"></span>
+      <h2 class="mp-azione" id="mp-azione"></h2>
+    </div>
+    <!-- ripasso di un dubbio → prima la versione controllabile (testo + regola), poi il video come seconda passata -->
+    <p class="mp-spieg" id="mp-spieg"></p>
+    <div id="mp-regola"></div>
+    <div class="mp-video video-slot" id="mp-video">
+      <div class="video-slot__frame" aria-hidden="true">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"/><path d="M10 8.5l6 3.5-6 3.5v-7z" fill="currentColor"/></svg>
+      </div>
+      <p id="mp-video-desc"></p>
+    </div>
+    <div class="mp-ex" id="mp-ex" hidden>
+      <p class="kicker">Provaci tu</p>
+      <div id="mp-ex-host"></div>
+    </div>
+    <button class="mp-full" id="mp-full">Vedi l'esempio completo ›</button>
+  </section>
+
+  <!-- ═══ CASA / DUBBI ═══ -->
+  <section class="screen" data-screen="casa/dubbi" hidden>
+    <div id="dubbi-list"></div>
+    <button class="btn-ghost" id="btn-svuota-dubbi" hidden>Svuota l'elenco</button>
+  </section>
+
+</main>
+
+<!-- barra fissa modalità classe -->
+<div class="classe-bar" id="classe-bar" hidden>
+  <button class="dubbio-btn" id="btn-dubbio">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 11.5V5.7a1.7 1.7 0 013.4 0v4.8m0-3.4a1.7 1.7 0 013.4 0v3.4m0-1.7a1.7 1.7 0 013.4 0v6.2c0 3.3-2.7 6-6 6h-1.2a6 6 0 01-4.8-2.4l-2.7-3.6a1.6 1.6 0 012.4-2.1l1.5 1.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Non l'ho capito
+  </button>
+</div>
+
+<!-- cattura del dubbio: "Su cosa?" (stadio 1) / "Ritrova il punto" (stadio 2) -->
+<dialog id="dubbio-sheet" aria-labelledby="sheet-title">
+  <div class="sheet__grab" aria-hidden="true"></div>
+  <h2 class="sheet__h" id="sheet-title">Su cosa?</h2>
+  <p class="sheet__sub" id="sheet-sub"></p>
+  <div class="sheet__steps" id="sheet-steps"></div>
+  <button type="button" class="sheet__esc" id="sheet-nonso">Non so dire dove</button>
+</dialog>
+
+<!-- impostazioni di lettura -->
+<dialog id="prefs" aria-label="Impostazioni di lettura">
+  <h2 class="prefs__h">Lettura</h2>
+  <div class="pref">
+    <span class="pref__l" id="lbl-theme">Tema</span>
+    <div class="seg" data-pref="theme" role="group" aria-labelledby="lbl-theme">
+      <button type="button" data-v="auto">Auto</button>
+      <button type="button" data-v="light">Chiaro</button>
+      <button type="button" data-v="dark">Scuro</button>
+    </div>
+  </div>
+  <div class="pref">
+    <span class="pref__l" id="lbl-size">Testo</span>
+    <div class="seg" data-pref="size" role="group" aria-labelledby="lbl-size">
+      <button type="button" data-v="1" aria-label="Testo normale">A</button>
+      <button type="button" data-v="2" aria-label="Testo grande">A<span aria-hidden="true">+</span></button>
+      <button type="button" data-v="3" aria-label="Testo molto grande">A<span aria-hidden="true">++</span></button>
+    </div>
+  </div>
+  <div class="pref">
+    <span class="pref__l" id="lbl-spacing">Spaziatura</span>
+    <div class="seg" data-pref="spacing" role="group" aria-labelledby="lbl-spacing">
+      <button type="button" data-v="normale">Normale</button>
+      <button type="button" data-v="ampia">Ampia</button>
+    </div>
+  </div>
+  <button class="btn-primary" id="prefs-close">Chiudi</button>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<noscript><p style="padding:24px">Passi ha bisogno di JavaScript per funzionare.</p></noscript>
+
+</body>
+</html>

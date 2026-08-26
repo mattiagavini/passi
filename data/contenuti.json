@@ -1,0 +1,424 @@
+{
+  "meta": {
+    "nome": "Passi",
+    "versione": "0.1.0",
+    "nodo_pilota": "Semplificazione di frazioni algebriche",
+    "fonte": "kb_dsa_discalculia/discalculia_algebra.json v0.1.0"
+  },
+
+  "procedura": {
+    "id": "semplificazione-frazione-algebrica",
+    "titolo": "Semplificare una frazione algebrica",
+    "passi": [
+      {
+        "n": 1,
+        "azione": "Scomponi il numeratore",
+        "domanda_guida": "Quanti termini ha? Che forma riconosci?",
+        "perche": "Si semplificano solo i fattori: senza scomposizione non ci sono fattori.",
+        "regola_visiva": {
+          "tipo": "freccia",
+          "prima": { "tex": "x^2-9", "say": "x al quadrato meno nove", "nota": "una somma: non si semplifica" },
+          "conn": "scompongo",
+          "dopo": { "tex": "(x-3)(x+3)", "say": "aperta parentesi x meno tre chiusa parentesi, per, aperta parentesi x più tre chiusa parentesi", "nota": "un prodotto: ora sì", "colore": "b" },
+          "numeri": { "tex": "12 = 2\\cdot 2\\cdot 3", "say": "dodici uguale due per due per tre", "testo": "anche un numero si spezza in fattori" }
+        }
+      },
+      {
+        "n": 2,
+        "azione": "Scomponi il denominatore",
+        "domanda_guida": "Quanti termini ha? Che forma riconosci?",
+        "perche": "Come sopra: servono fattori anche sotto.",
+        "regola_visiva": {
+          "tipo": "freccia",
+          "prima": { "tex": "x^2+6x+9", "say": "x al quadrato più sei x più nove", "nota": "tre termini" },
+          "conn": "scompongo",
+          "dopo": { "tex": "(x+3)(x+3)", "say": "aperta parentesi x più tre chiusa parentesi, per, aperta parentesi x più tre chiusa parentesi", "nota": "due fattori uguali", "colore": "b" },
+          "numeri": { "tex": "16+8+1=(4+1)^2", "say": "sedici più otto più uno uguale, aperta parentesi quattro più uno chiusa parentesi, tutto al quadrato", "testo": "il quadrato di un binomio" }
+        }
+      },
+      {
+        "n": 3,
+        "azione": "Poni le condizioni di esistenza",
+        "domanda_guida": "Quali valori annullano ciascun fattore del denominatore?",
+        "perche": "Dividere per zero non ha significato. E dopo la semplificazione alcuni fattori spariscono: se non fissi ORA i vincoli, li perdi.",
+        "ce": true,
+        "regola_visiva": {
+          "tipo": "freccia",
+          "prima": { "tex": "x=-3 \\;\\Rightarrow\\; x+3=0", "say": "se x uguale meno tre, allora x più tre fa zero", "nota": "annulla il denominatore" },
+          "conn": "perciò è vietato",
+          "dopo": { "tex": "x \\neq -3", "say": "x diverso da meno tre", "nota": "condizione di esistenza", "colore": "c" },
+          "numeri": { "tex": "\\dfrac{5}{0}", "say": "cinque fratto zero", "testo": "non esiste: non si divide per zero" }
+        }
+      },
+      {
+        "n": 4,
+        "azione": "Individua i fattori comuni",
+        "domanda_guida": "Quale fattore compare identico sopra e sotto?",
+        "perche": "Un fattore comune sopra e sotto è una moltiplicazione e divisione per la stessa quantità: vale 1.",
+        "regola_visiva": {
+          "tipo": "freccia",
+          "prima": { "tex": "\\dfrac{x+3}{x+3}", "say": "frazione: numeratore x più tre; denominatore x più tre", "nota": "stesso fattore sopra e sotto" },
+          "conn": "vale",
+          "dopo": { "tex": "1", "say": "uno", "nota": "", "colore": "b" },
+          "numeri": { "tex": "\\dfrac{7}{7}=1", "say": "sette fratto sette uguale uno", "testo": "una cosa diviso se stessa fa 1" }
+        }
+      },
+      {
+        "n": 5,
+        "azione": "Semplifica un fattore alla volta",
+        "domanda_guida": "Quello che stai cancellando è un FATTORE (moltiplicato per tutto il resto) o un ADDENDO (sommato)?",
+        "perche": "Semplificare = dividere sopra e sotto per lo stesso fattore. Gli addendi non si possono dividere via.",
+        "regola_visiva": {
+          "tipo": "sino",
+          "si": { "tex": "\\dfrac{(x-3)(x+3)}{(x+3)}=x-3", "say": "frazione: numeratore aperta parentesi x meno tre chiusa parentesi per aperta parentesi x più tre chiusa parentesi; denominatore x più tre; uguale x meno tre", "nota": "è un fattore: si semplifica" },
+          "no": { "tex": "\\dfrac{x+3}{x}", "say": "frazione: numeratore x più tre; denominatore x", "nota": "la x è un addendo: non si tocca" },
+          "numeri": { "tex": "\\dfrac{4+2}{4} \\neq 2", "say": "quattro più due, fratto quattro, diverso da due", "testo": "infatti fa 1,5: il 4 sopra è sommato, non moltiplicato" }
+        }
+      },
+      {
+        "n": 6,
+        "azione": "Riscrivi il risultato con le C.E.",
+        "domanda_guida": "Le condizioni sono quelle poste al passo 3, non quelle che \"si vedono\" adesso.",
+        "perche": "Il risultato semplificato è equivalente all'originale SOLO con i vincoli originali.",
+        "regola_visiva": {
+          "tipo": "freccia",
+          "prima": { "tex": "\\dfrac{x-3}{x+3}", "say": "frazione: numeratore x meno tre; denominatore x più tre", "nota": "il risultato" },
+          "conn": "porta con sé",
+          "dopo": { "tex": "x \\neq -3", "say": "x diverso da meno tre", "nota": "i vincoli del passo 3", "colore": "c" },
+          "numeri": { "testo": "le C.E. sono quelle di partenza, non quelle che «si vedono» ora" }
+        }
+      }
+    ]
+  },
+
+  "formulario": {
+    "regola_zero": {
+      "titolo": "Sempre, per prima cosa",
+      "riconosci": "c'è un fattore comune a TUTTI i termini?",
+      "azione": "Raccoglilo.",
+      "tex": "kA+kB=k\\,(A+B)",
+      "say": "k per A, più, k per B, uguale, k per, aperta parentesi A più B chiusa parentesi",
+      "esempio_tex": "2x^2-18=2\\,(x^2-9)",
+      "esempio_say": "due x al quadrato meno diciotto, uguale, due per, aperta parentesi x al quadrato meno nove chiusa parentesi"
+    },
+    "splitter": "Poi guarda: quanti termini ha?",
+    "rami": [
+      {
+        "termini": "2 termini",
+        "voci": [
+          {
+            "id": "diff-quadrati",
+            "nome": "Differenza di quadrati",
+            "tex": "A^2-B^2=(A-B)(A+B)",
+            "say": "A al quadrato meno B al quadrato, uguale, aperta parentesi A meno B chiusa parentesi, per, aperta parentesi A più B chiusa parentesi",
+            "riconosci": "due quadrati · segno meno in mezzo",
+            "esempio_tex": "x^2-9=(x-3)(x+3)",
+            "esempio_say": "x al quadrato meno nove, uguale, aperta parentesi x meno tre chiusa parentesi, per, aperta parentesi x più tre chiusa parentesi",
+            "verifica_num": "25−16 = 5²−4² = (5−4)(5+4) = 1·9 = 9 ✓"
+          },
+          {
+            "id": "somma-quadrati",
+            "attenzione": true,
+            "nome": "Somma di quadrati",
+            "tex": "A^2+B^2",
+            "say": "A al quadrato più B al quadrato",
+            "riconosci": "due quadrati · segno più",
+            "avviso": "Non si scompone (nei numeri reali). E attenzione: NON è (A+B)²."
+          }
+        ]
+      },
+      {
+        "termini": "3 termini",
+        "voci": [
+          {
+            "id": "quadrato-binomio",
+            "nome": "Quadrato di binomio",
+            "tex": "A^2+2AB+B^2=(A+B)^2",
+            "say": "A al quadrato, più, due A B, più, B al quadrato, uguale, aperta parentesi A più B chiusa parentesi, tutto al quadrato",
+            "riconosci": "primo e ultimo quadrati · quello in mezzo è 2·A·B",
+            "esempio_tex": "x^2+6x+9=(x+3)^2",
+            "esempio_say": "x al quadrato più sei x più nove, uguale, aperta parentesi x più tre chiusa parentesi, tutto al quadrato",
+            "verifica_num": "16+8+1 = (4+1)² = 25 ✓"
+          },
+          {
+            "id": "trinomio",
+            "nome": "Trinomio: somma e prodotto",
+            "tex": "x^2+Sx+P=(x+m)(x+n)",
+            "say": "x al quadrato più S x più P, uguale, aperta parentesi x più m chiusa parentesi, per, aperta parentesi x più n chiusa parentesi",
+            "riconosci": "cerca due numeri: somma S, prodotto P",
+            "esempio_tex": "x^2+5x+6=(x+2)(x+3)",
+            "esempio_say": "x al quadrato più cinque x più sei, uguale, aperta parentesi x più due chiusa parentesi, per, aperta parentesi x più tre chiusa parentesi",
+            "verifica_num": "2+3 = 5 (la somma) · 2·3 = 6 (il prodotto) ✓"
+          }
+        ]
+      },
+      {
+        "termini": "4 termini",
+        "voci": [
+          {
+            "id": "raccoglimento-parziale",
+            "nome": "Raccoglimento a gruppi",
+            "tex": "ax+ay+bx+by=(x+y)(a+b)",
+            "say": "a x più a y più b x più b y, uguale, aperta parentesi x più y chiusa parentesi, per, aperta parentesi a più b chiusa parentesi",
+            "riconosci": "raggruppa a due a due, poi raccogli in ciascun gruppo",
+            "esempio_tex": "ax+ay+bx+by=a(x+y)+b(x+y)",
+            "esempio_say": "a x più a y più b x più b y, uguale, a per aperta parentesi x più y chiusa, più, b per aperta parentesi x più y chiusa"
+          }
+        ]
+      }
+    ]
+  },
+
+  "prerequisiti": [
+    { "id": "frazione-numerica", "nome": "Le frazioni con i numeri", "sotto": "semplificare = dividere per un fattore" },
+    { "id": "scomposizione", "nome": "Scomporre / prodotti notevoli", "sotto": "riconoscerli «al contrario»" },
+    { "id": "quadrati-cubi", "nome": "Quadrati e cubi", "sotto": "riconoscerli a colpo d'occhio" },
+    { "id": "ce-equazioni", "nome": "Cos'è una condizione di esistenza", "sotto": "e le equazioni di prima" }
+  ],
+
+  "traduttore": [
+    {
+      "espressione": "riduci ai minimi termini",
+      "significato": "Semplifica finché numeratore e denominatore non hanno più fattori comuni."
+    },
+    {
+      "espressione": "semplifica",
+      "significato": "Dividi numeratore e denominatore per i fattori che hanno in comune, e cancellali."
+    },
+    {
+      "espressione": "scomponi in fattori",
+      "significato": "Riscrivi il polinomio come prodotto (moltiplicazione) di pezzi più semplici."
+    },
+    {
+      "espressione": "raccogli · metti in evidenza",
+      "significato": "Scrivi il fattore comune fuori dalla parentesi e il resto dentro. Es: 2x+2 = 2(x+1)."
+    },
+    {
+      "espressione": "prodotti notevoli",
+      "significato": "Le formule tipo (a+b)² o a²−b²: qui servono lette «al contrario», per scomporre."
+    },
+    {
+      "espressione": "poni le condizioni di esistenza",
+      "significato": "Scrivi quali valori della lettera rendono zero il denominatore — e vietali."
+    },
+    {
+      "espressione": "campo di esistenza · dominio",
+      "significato": "Sinonimi di «condizioni di esistenza»."
+    },
+    {
+      "espressione": "minimo comune denominatore · m.c.d.",
+      "significato": "Il denominatore comune in cui trasformare le frazioni prima di sommarle o sottrarle."
+    },
+    {
+      "espressione": "numeratore · denominatore",
+      "significato": "Sopra e sotto la linea di frazione."
+    },
+    {
+      "espressione": "verifica · controlla",
+      "significato": "Sostituisci un numero al posto della lettera e controlla che i due lati diano lo stesso risultato."
+    },
+    {
+      "espressione": "razionalizza",
+      "significato": "Argomento diverso (radicali) — arriverà con il suo capitolo.",
+      "futuro": true
+    }
+  ],
+
+  "tavole": {
+    "quadrati": [1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225],
+    "cubi": [1, 8, 27, 64, 125, 216, 343, 512, 729, 1000],
+    "scomposizioni": {
+      "12": [[1,12],[2,6],[3,4]],
+      "18": [[1,18],[2,9],[3,6]],
+      "24": [[1,24],[2,12],[3,8],[4,6]],
+      "36": [[1,36],[2,18],[3,12],[4,9],[6,6]]
+    }
+  },
+
+  "micro_passi": {
+    "1": {
+      "spiegazione": "Scomporre vuol dire riscrivere come moltiplicazione. Prima guarda la forma: due termini, un meno in mezzo, tutti e due quadrati → è una differenza di quadrati.",
+      "video": "Micro-video (1-2 min): riconoscere la forma del numeratore e scomporlo.",
+      "esercizi": [
+        {
+          "mostra_tex": "x^2-16", "mostra_say": "x al quadrato meno sedici",
+          "domanda": "Come lo scomponi?",
+          "opzioni": [
+            { "tex": "(x-4)(x+4)", "say": "aperta parentesi x meno quattro chiusa parentesi, per, aperta parentesi x più quattro chiusa parentesi", "corretta": true },
+            { "tex": "(x-4)^2", "say": "aperta parentesi x meno quattro chiusa parentesi, al quadrato", "errore": "E2" },
+            { "tex": "x(x-16)", "say": "x per aperta parentesi x meno sedici chiusa parentesi", "spiega": "Non c'è un fattore comune a tutti i termini: qui sono due quadrati con un meno. È una differenza di quadrati." }
+          ]
+        }
+      ]
+    },
+    "2": {
+      "spiegazione": "Tre termini: se il primo e l'ultimo sono quadrati e quello in mezzo è il loro doppio prodotto, è un quadrato di binomio.",
+      "video": "Micro-video (1-2 min): riconoscere il quadrato di binomio al denominatore.",
+      "esercizi": [
+        {
+          "mostra_tex": "x^2+10x+25", "mostra_say": "x al quadrato più dieci x più venticinque",
+          "domanda": "Come lo scomponi?",
+          "opzioni": [
+            { "tex": "(x+5)^2", "say": "aperta parentesi x più cinque chiusa parentesi, al quadrato", "corretta": true },
+            { "tex": "(x+5)(x-5)", "say": "aperta parentesi x più cinque chiusa parentesi per aperta parentesi x meno cinque chiusa parentesi", "errore": "E2" },
+            { "tex": "(x+10)(x+15)", "say": "aperta parentesi x più dieci chiusa per aperta parentesi x più quindici chiusa", "spiega": "Servono due numeri con prodotto 25 e somma 10: sono 5 e 5, non 10 e 15." }
+          ]
+        }
+      ]
+    },
+    "3": {
+      "spiegazione": "Le condizioni di esistenza vietano i valori che rendono zero il denominatore. Guarda un fattore per volta: quale valore lo annulla?",
+      "video": "Micro-video (2 min): perché e come si pongono le condizioni di esistenza.",
+      "esercizi": [
+        {
+          "mostra_tex": "\\dfrac{x+1}{(x-2)(x+5)}", "mostra_say": "frazione: numeratore x più uno; denominatore aperta parentesi x meno due chiusa parentesi per aperta parentesi x più cinque chiusa parentesi",
+          "domanda": "Quali valori sono vietati?",
+          "opzioni": [
+            { "tex": "x\\neq 2,\\; x\\neq -5", "say": "x diverso da due e x diverso da meno cinque", "corretta": true },
+            { "tex": "x\\neq -2,\\; x\\neq 5", "say": "x diverso da meno due e x diverso da cinque", "spiega": "Attento al segno: (x−2) si annulla per x = 2, non per −2. Il valore vietato è l'opposto del numero nel fattore." },
+            { "tex": "x\\neq 0", "say": "x diverso da zero", "errore": "E4" }
+          ]
+        }
+      ]
+    },
+    "4": {
+      "spiegazione": "Cerca il fattore identico sopra e sotto. Qui i fattori sono le parentesi intere, non le singole lettere.",
+      "video": "Micro-video (1 min): individuare il fattore comune.",
+      "esercizi": [
+        {
+          "mostra_tex": "\\dfrac{(x-1)(x+4)}{(x+4)(x+2)}", "mostra_say": "frazione: numeratore aperta parentesi x meno uno chiusa per aperta parentesi x più quattro chiusa; denominatore aperta parentesi x più quattro chiusa per aperta parentesi x più due chiusa",
+          "domanda": "Qual è il fattore comune?",
+          "opzioni": [
+            { "tex": "(x+4)", "say": "aperta parentesi x più quattro chiusa parentesi", "corretta": true },
+            { "tex": "(x-1)", "say": "aperta parentesi x meno uno chiusa parentesi", "spiega": "(x−1) compare solo al numeratore: non è comune a sopra e sotto." },
+            { "tex": "x", "say": "x", "spiega": "La x da sola non è un fattore: qui i fattori sono le parentesi intere." }
+          ]
+        }
+      ]
+    },
+    "5": {
+      "spiegazione": "Si cancella solo un fattore, cioè qualcosa che moltiplica tutto il resto. Mai un addendo, cioè qualcosa che è sommato.",
+      "video": "Micro-video (2 min): fattore sì, addendo no — con il contro-esempio numerico.",
+      "esercizi": [
+        {
+          "mostra_tex": "\\dfrac{5\\,(x+2)}{5}", "mostra_say": "frazione: numeratore cinque per aperta parentesi x più due chiusa parentesi; denominatore cinque",
+          "domanda": "Puoi semplificare il 5?",
+          "opzioni": [
+            { "tex": "\\text{Sì, resta } x+2", "say": "sì, resta x più due", "corretta": true },
+            { "tex": "\\text{No}", "say": "no", "spiega": "Qui sì: il 5 moltiplica tutto (x+2), quindi è un fattore e si semplifica." }
+          ]
+        },
+        {
+          "mostra_tex": "\\dfrac{5+x}{5}", "mostra_say": "frazione: numeratore cinque più x; denominatore cinque",
+          "domanda": "Puoi cancellare il 5?",
+          "opzioni": [
+            { "tex": "\\text{No}", "say": "no", "corretta": true },
+            { "tex": "\\text{Sì, resta } x", "say": "sì, resta x", "errore": "E1" }
+          ]
+        }
+      ]
+    },
+    "6": {
+      "spiegazione": "Il risultato si scrive con le C.E. di partenza, anche se dopo la semplificazione un fattore sparisce e «non si vede» più.",
+      "video": "Micro-video (2 min): perché le C.E. restano quelle iniziali.",
+      "esercizi": [
+        {
+          "mostra_tex": "\\dfrac{(x-3)(x+2)}{(x+2)(x+5)}", "mostra_say": "frazione: numeratore aperta parentesi x meno tre chiusa per aperta parentesi x più due chiusa; denominatore aperta parentesi x più due chiusa per aperta parentesi x più cinque chiusa",
+          "domanda": "Dopo aver semplificato (x+2), quali C.E. scrivi nel risultato?",
+          "opzioni": [
+            { "tex": "x\\neq -2,\\; x\\neq -5", "say": "x diverso da meno due e x diverso da meno cinque", "corretta": true },
+            { "tex": "x\\neq -5", "say": "x diverso da meno cinque", "errore": "E3" }
+          ]
+        }
+      ]
+    }
+  },
+
+  "esempio_pilota": {
+    "tex": "\\dfrac{x^2-9}{x^2+6x+9}",
+    "say": "frazione: numeratore x al quadrato meno nove; denominatore x al quadrato più sei x più nove",
+    "video_segnaposto": "Micro-video (2-3 min): «Riconoscere le due forme» — lavagna, colori come in app, sottotitoli."
+  },
+
+  "esempio_guidato": {
+    "titolo": "Semplifica la frazione",
+    "frazione_tex": "\\dfrac{x^2-9}{x^2+6x+9}",
+    "say": "frazione: numeratore x al quadrato meno nove; denominatore x al quadrato più sei x più nove",
+    "video_intro": "Guarda prima il video (2-3 min): l'intera semplificazione alla lavagna. Poi ripercorrila qui sotto, un passo alla volta, al tuo ritmo.",
+    "stadi": [
+      { "passo": 1, "azione": "Scompongo il numeratore", "tex": "\\dfrac{(x-3)(x+3)}{x^2+6x+9}", "say": "frazione: numeratore aperta parentesi x meno tre chiusa per aperta parentesi x più tre chiusa; denominatore x al quadrato più sei x più nove", "nota": "x² − 9 è una differenza di quadrati" },
+      { "passo": 2, "azione": "Scompongo il denominatore", "tex": "\\dfrac{(x-3)(x+3)}{(x+3)(x+3)}", "say": "frazione: numeratore aperta parentesi x meno tre chiusa per aperta parentesi x più tre chiusa; denominatore aperta parentesi x più tre chiusa per aperta parentesi x più tre chiusa", "nota": "x² + 6x + 9 è un quadrato di binomio" },
+      { "passo": 3, "azione": "Pongo le condizioni di esistenza", "tex": "\\dfrac{(x-3)(x+3)}{(x+3)(x+3)}", "say": "stessa frazione scomposta", "ce": "x \\neq -3", "nota": "il denominatore (x+3) non deve valere 0" },
+      { "passo": 4, "azione": "Individuo il fattore comune", "tex": "\\dfrac{(x-3)\\,\\boxed{(x+3)}}{(x+3)\\,\\boxed{(x+3)}}", "say": "il fattore x più tre è sia sopra sia sotto", "ce": "x \\neq -3", "nota": "(x+3) compare sopra e sotto" },
+      { "passo": 5, "azione": "Semplifico (x+3)", "tex": "\\dfrac{x-3}{x+3}", "say": "frazione: numeratore x meno tre; denominatore x più tre", "ce": "x \\neq -3", "nota": "cancello una coppia di (x+3)" },
+      { "passo": 6, "azione": "Riscrivo con le C.E.", "tex": "\\dfrac{x-3}{x+3}", "say": "frazione: numeratore x meno tre; denominatore x più tre; con x diverso da meno tre", "ce": "x \\neq -3", "nota": "il risultato porta con sé i vincoli di partenza" }
+    ]
+  },
+
+  "errori": {
+    "E1": { "controesempio_tex": "\\dfrac{4+2}{4} \\neq 2", "controesempio_say": "quattro più due, fratto quattro, diverso da due", "testo": "fa 1,5: il 4 sopra è sommato, non moltiplicato.", "regola": "Si semplifica solo ciò che è moltiplicato per tutto il resto." },
+    "E3": { "controesempio_tex": "x=-2 \\;\\Rightarrow\\; (x+2)=0", "controesempio_say": "se x uguale meno due, allora x più due fa zero", "testo": "nel denominatore di partenza (x+2) si annulla: la condizione x ≠ −2 va tenuta, anche se poi (x+2) sparisce.", "regola": "Le C.E. si leggono sull'espressione di partenza, non sul risultato." },
+    "E5": { "controesempio_tex": "\\dfrac{3-5}{5-3}=\\dfrac{-2}{2}=-1", "controesempio_say": "tre meno cinque, fratto cinque meno tre, uguale meno due mezzi, uguale meno uno", "testo": "con x = 5 viene −1, non 1.", "regola": "(3 − x) = −(x − 3): sono opposti, semplificano a −1." }
+  },
+
+  "esercizi": [
+    {
+      "id": "es1", "target": "E1", "consegna": "Semplifica",
+      "domande": [
+        {
+          "mostra_tex": "\\dfrac{x^2+6x}{x^2}",
+          "mostra_say": "frazione: numeratore x al quadrato più sei x; denominatore x al quadrato",
+          "testo": "Prima mossa?",
+          "opzioni": [
+            { "tex": "\\text{Scompongo il numeratore}", "say": "scompongo il numeratore", "corretta": true },
+            { "tex": "\\text{Cancello } x^2 \\text{ sopra e sotto}", "say": "cancello x al quadrato sopra e sotto", "corretta": false, "errore": "E1" }
+          ],
+          "aiuti": ["x² + 6x è una somma o un prodotto?", "x² + 6x = x·(x + 6): prima raccogli la x."]
+        },
+        {
+          "mostra_tex": "\\dfrac{x\\,(x+6)}{x\\cdot x}",
+          "mostra_say": "frazione: numeratore x per aperta parentesi x più sei chiusa; denominatore x per x",
+          "testo": "Ora cosa semplifichi?",
+          "opzioni": [
+            { "tex": "\\text{una } x \\ \\text{(fattore comune)}", "say": "una x, fattore comune", "corretta": true },
+            { "tex": "\\text{la } x \\text{, e resta } 6", "say": "la x, e resta sei", "corretta": false, "errore": "E1" }
+          ],
+          "aiuti": ["La x è moltiplicata per tutto: è un fattore.", "Cancella una x sopra e una sotto."]
+        }
+      ],
+      "soluzione_tex": "\\dfrac{x+6}{x}", "soluzione_ce": "x \\neq 0", "soluzione_say": "frazione: numeratore x più sei; denominatore x; con x diverso da zero"
+    },
+    {
+      "id": "es2", "target": "E3", "consegna": "Poni le C.E., poi semplifica",
+      "domande": [
+        {
+          "mostra_tex": "\\dfrac{(x-3)(x+2)}{(x+2)(x+5)}",
+          "mostra_say": "frazione già scomposta: numeratore aperta parentesi x meno tre chiusa per aperta parentesi x più due chiusa; denominatore aperta parentesi x più due chiusa per aperta parentesi x più cinque chiusa",
+          "testo": "Quali condizioni di esistenza?",
+          "opzioni": [
+            { "tex": "x \\neq -2 \\ \\text{e}\\ x \\neq -5", "say": "x diverso da meno due e x diverso da meno cinque", "corretta": true },
+            { "tex": "x \\neq -5", "say": "x diverso da meno cinque", "corretta": false, "errore": "E3" }
+          ],
+          "aiuti": ["Guarda OGNI fattore del denominatore di partenza.", "(x+2) e (x+5): quali valori li annullano?"]
+        }
+      ],
+      "soluzione_tex": "\\dfrac{x-3}{x+5}", "soluzione_ce": "x \\neq -2,\\ x \\neq -5", "soluzione_say": "frazione: numeratore x meno tre; denominatore x più cinque; con x diverso da meno due e da meno cinque"
+    },
+    {
+      "id": "es3", "target": "E5", "consegna": "Semplifica",
+      "domande": [
+        {
+          "mostra_tex": "\\dfrac{3-x}{x-3}",
+          "mostra_say": "frazione: numeratore tre meno x; denominatore x meno tre",
+          "testo": "Quanto vale?",
+          "opzioni": [
+            { "tex": "-1", "say": "meno uno", "corretta": true },
+            { "tex": "1", "say": "uno", "corretta": false, "errore": "E5" }
+          ],
+          "aiuti": ["3 − x e x − 3 sono uguali o opposti?", "3 − x = −(x − 3)"]
+        }
+      ],
+      "soluzione_tex": "-1", "soluzione_ce": "x \\neq 3", "soluzione_say": "meno uno, con x diverso da tre"
+    }
+  ]
+}
